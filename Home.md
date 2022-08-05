@@ -10,18 +10,19 @@
 
 Although `bngal` is released as a standalone R package and can be interactively used in an IDE such as RStudio, I strongly recommend running the [command-line utility](https://github.com/mselensky/bngal-cli) wrapper (`bngal-cli`) to simplify its use, especially for first-time users. You can quickly install both the `bngal` R package and its command-line utility wrapper via the following instructions:
 
-### Command line utility
+### Command line utility (recommended)
+
 1. `bngal-cli` requires miniconda to successfully install. [Install the appropriate miniconda version](https://docs.conda.io/en/latest/miniconda.html) for your operating system if you don't have it already.
-2. clone bngal-cli GitHub repository into directory of choice (`my-directory`) and run setup script
+2. Clone `bngal-cli` GitHub repository into directory of choice (`my-directory`) and run setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
 
 ```
 cd my-directory
-git clone mselensky/bngal-cli
+git clone https://github.com/mselensky/bngal-cli
 cd bngal-cli
-bash $bngal/bngal-setup.sh
+bash bngal-setup.sh
 ```
 
-And that's it! Sit tight and grab a coffee while `bngal-cli` installs.
+And that's it! Sit tight and grab a coffee while `bngal-cli` installs. She may take a while.
 
 ### R package only
 
@@ -38,5 +39,104 @@ if (!require("bngal")) pacman::p_install_gh("mselensky/bngal")
 
 ## Example use case
 
+`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). Critically, the first columns of the ASV/OTU and metadata tables must be named "sample-id". There are only three required options: `--asv-table`, an ideally rarefied ASV table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. Under the hood, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
 
+```
+Usage: bngal-build-nets [options]
 
+Options:
+	-a ASV_TABLE, --asv_table=ASV_TABLE
+		(Required) ASV count table named by Silva-138 L7 taxonomies. Ideally rarefied and filtered as necessary.
+                        * First column must be named 'sample-id' and must contain unique identifiers.
+                        * Must be an absolute abundance ASV table.
+
+	-m METADATA, --metadata=METADATA
+		(Required) Sample metadata corresponding to asv_table. Must be a .CSV file with sample identifiers in a column named `sample-id.`
+
+	-o OUTPUT, --output=OUTPUT
+		(Required) Output directory for network graphs and data.
+
+	-c CORRELATION, --correlation=CORRELATION
+		Metric for pairwise comparisons. Can be one of 'pearson' or 'spearman'.
+                        * Default = spearman
+
+	-r CORR_COLUMNS, --corr_columns=CORR_COLUMNS
+		Metadata columns to include in pairwise correlation networks.
+                        * Multiple columns may be provided given the following syntax: 'col1,col2'
+                        * Default = NULL
+
+	-k CORR_CUTOFF, --corr_cutoff=CORR_CUTOFF
+		Absolute correlation coefficient cutoff for pairwise comparisons.
+                        * Default = 0.6
+
+	-p P_VALUE, --p_value=P_VALUE
+		Maximum cutoff for p-values calculated from pairwise relationships.
+                        * Default = 0.05
+
+	-f ABUN_CUTOFF, --abun_cutoff=ABUN_CUTOFF
+		Relative abundance cutoff for taxa (values 0-1 accepted). Anything lower than this value is removed before network construction.
+                        * Default = 0
+
+	-x CORES, --cores=CORES
+		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when sub_comm_col is provided.
+                        * Default = 1
+
+	-n SUBNETWORKS, --subnetworks=SUBNETWORKS
+		Metadata column by which to split data in order to create separate networks.
+                        * If not provided, bngal will create a single network from the input ASV table.
+                        * Default = NULL
+
+	-t TRANSFORMATION, --transformation=TRANSFORMATION
+		Numeric transformation to apply to input data. Can be one of 'log10'.
+                        * Default = NULL
+
+	-d DIRECTION, --direction=DIRECTION
+		Direction for --abun-cutoff. Can be one of 'greaterThan' or 'lessThan'.
+                        * Default = 'greaterThan'
+
+	-s SIGN, --sign=SIGN
+		Type of pairwise relationship for network construction. Can be one of 'positive', 'negative', or 'all'.
+                        * Default = 'all'
+
+	-b OBS_THRESHOLD, --obs_threshold=OBS_THRESHOLD
+		('Observational threshold') Minimum number of unique observations required for a given pairwise relationship to be included in the network.
+                        * Default = 5
+
+	-g GRAPH_LAYOUT, --graph_layout=GRAPH_LAYOUT
+		Type of igraph layout for output network plots.
+                        * Refer to the igraph documentation for the full list of options: https://igraph.org/r/html/latest/layout_.html
+                        * Default = 'layout_nicely'
+
+	-h, --help
+		Show this help message and exit
+```
+
+The simplest use case is to create a global network of the entire input ASV table without including any metadata variables:
+
+```
+cd data-directory
+OUT_DR=output-directory
+mkdir -p $OUT_DR # output directory must exist
+
+bngal-build-nets \
+  --asv_table="rarefied-asv-table.csv" \
+  --metadata="sample_metadata.csv" \
+  --output=$OUT_DR
+```
+
+If you want to split your input data into separate networks, based on the metadata column `"region"`, run them in parallel across 4 CPUs, reduce the number of required pairwise associations to 3 observations in the dataset, and include 5 numeric metadata variables in the network ("metacol[1-5]"), the command would be:
+
+```
+cd data-directory
+OUT_DR=output-directory
+mkdir -p $OUT_DR # output directory must exist
+
+bngal-build-nets \
+  --asv_table="rarefied-asv-table.csv" \
+  --metadata="sample_metadata.csv" \
+  --output=$OUT_DR \
+  --obs_threshold=10 \
+  --subnetworks="region" \
+  --cores=4 \
+  --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
+```
