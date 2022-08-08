@@ -145,7 +145,7 @@ bngal-build-nets \
   --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
 ```
 
-This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Networks can be selected and colored by their edge between cluster (using the genus-level as an example):
+This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
 
 <img width="842" alt="Screen Shot 2022-08-08 at 5 09 34 PM" src="https://user-images.githubusercontent.com/48727421/183523201-0aab1948-9899-43b3-9a37-83a68c40325e.png">
 
@@ -157,3 +157,4 @@ Plots can also be colored by "functional grouping" from a [curated list](https:/
 
 <img width="826" alt="Screen Shot 2022-08-08 at 5 11 39 PM" src="https://user-images.githubusercontent.com/48727421/183523451-b4f64262-0110-4dd5-8ab8-10db44138396.png">
 
+`bngal` will automatically produce these three plots for each "region" within `"region"` for every level of taxonomic classification. These plots can be found in a subfolder that is named the same as what is defined in the "`--graph_layout`" option (`layout_nicely` by default). The underlying data for each network is saved into the `network-data` subfolder for downstream functions (_coming soon!_) and are grouped by taxonomic level, and pairwise correlation statistics for each constructed network are exported to the subfolder `pairwise-summaries`. 
