@@ -12,8 +12,8 @@ Although `bngal` is released as a standalone R package and can be interactively 
 
 ### Command line utility (recommended)
 
-1. `bngal-cli` requires miniconda to successfully install. [Install the appropriate miniconda version](https://docs.conda.io/en/latest/miniconda.html) for your operating system if you don't have it already.
-2. Clone `bngal-cli` GitHub repository into directory of choice (`my-directory`) and run setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
+1. `bngal-cli` requires Anaconda to successfully install. [Install the appropriate Anaconda version](https://www.anaconda.com/products/distribution) for your operating system if you don't have it already.
+2. Clone `bngal-cli` GitHub repository into directory of choice (`my-directory`) and run the setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
 
 ```
 cd my-directory
@@ -114,6 +114,8 @@ Options:
 The simplest use case is to create a global network of the entire input ASV table without including any metadata variables:
 
 ```
+conda activate bngal
+
 cd data-directory
 OUT_DR=output-directory
 mkdir -p $OUT_DR # output directory must exist
@@ -124,9 +126,11 @@ bngal-build-nets \
   --output=$OUT_DR
 ```
 
-If you want to split your input data into separate networks, based on the metadata column `"region"`, run them in parallel across 4 CPUs, reduce the number of required pairwise associations to 3 observations in the dataset, and include 5 numeric metadata variables in the network ("metacol[1-5]"), the command would be:
+If you want to split your input data into separate networks based on the metadata column `"region"`, run them in parallel across 4 CPUs, reduce the number of required pairwise associations to 3 observations in the dataset, and include 5 numeric metadata variables in the network ("metacol[1-5]"), the command would be:
 
 ```
+conda activate bngal
+
 cd data-directory
 OUT_DR=output-directory
 mkdir -p $OUT_DR # output directory must exist
@@ -140,3 +144,16 @@ bngal-build-nets \
   --cores=4 \
   --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
 ```
+
+This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Networks can be selected and colored by their edge between cluster (using the genus-level as an example):
+
+<img width="842" alt="Screen Shot 2022-08-08 at 5 09 34 PM" src="https://user-images.githubusercontent.com/48727421/183523201-0aab1948-9899-43b3-9a37-83a68c40325e.png">
+
+They can also be selected and colored by phylum: 
+
+<img width="846" alt="Screen Shot 2022-08-08 at 5 18 31 PM" src="https://user-images.githubusercontent.com/48727421/183524179-4ddcc278-0f07-4868-80fe-430b41dca98a.png">
+
+Plots can also be colored by "functional grouping" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be careful of any conclusions you might draw from this! Remember that phylogeny != function._ This is mainly for data exploration purposes.
+
+<img width="826" alt="Screen Shot 2022-08-08 at 5 11 39 PM" src="https://user-images.githubusercontent.com/48727421/183523451-b4f64262-0110-4dd5-8ab8-10db44138396.png">
+
