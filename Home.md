@@ -126,6 +126,10 @@ bngal-build-nets \
   --output=$OUT_DR
 ```
 
+
+
+***
+
 If you want to split your input data into separate networks based on the metadata column `"region"`, run them in parallel across 4 CPUs, reduce the number of required pairwise associations to 3 observations in the dataset, and include 5 numeric metadata variables in the network ("metacol[1-5]"), the command would be:
 
 ```
@@ -156,5 +160,7 @@ They can also be selected and colored by phylum:
 Plots can also be colored by "functional grouping" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be careful of any conclusions you might draw from this! Remember that phylogeny != function._ This is mainly for data exploration purposes.
 
 <img width="826" alt="Screen Shot 2022-08-08 at 5 11 39 PM" src="https://user-images.githubusercontent.com/48727421/183523451-b4f64262-0110-4dd5-8ab8-10db44138396.png">
+
+***
 
 `bngal` will automatically produce these three plots for each "region" within `"region"` for every level of taxonomic classification. These plots can be found in a subfolder that is named the same as what is defined in the "`--graph_layout`" option (`layout_nicely` by default). The underlying data for each network is saved into the `network-data` subfolder for downstream functions (_coming soon!_) and are grouped by taxonomic level, and pairwise correlation statistics for each constructed network are exported to the subfolder `pairwise-summaries`. 
