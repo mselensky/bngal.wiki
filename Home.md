@@ -153,7 +153,7 @@ bngal-build-nets \
   --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
 ```
 
-This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Taxa nodes are represented as filled circles, while metadata variables are squares. As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
+This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Taxa nodes are represented as filled circles, while metadata variables are squares. The width of each edge corresponds to the strength of the correlation coefficient, and the color indicates its direction (red=negative, blue=positive). As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
 
 <img width="842" alt="Screen Shot 2022-08-08 at 5 09 34 PM" src="https://user-images.githubusercontent.com/48727421/183523201-0aab1948-9899-43b3-9a37-83a68c40325e.png">
 
