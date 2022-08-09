@@ -126,6 +126,10 @@ bngal-build-nets \
   --output=$OUT_DR
 ```
 
+An example output from this command is below:
+
+<img width="825" alt="Screen Shot 2022-08-08 at 8 44 00 PM" src="https://user-images.githubusercontent.com/48727421/183544645-b2ff4b3e-9789-4f37-b617-b68b47ee8cea.png">
+<img width="970" alt="Screen Shot 2022-08-08 at 8 44 34 PM" src="https://user-images.githubusercontent.com/48727421/183544715-773614fc-002b-44b1-bcd6-6bb4983a0258.png">
 
 
 ***
@@ -149,7 +153,7 @@ bngal-build-nets \
   --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
 ```
 
-This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
+This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Taxa nodes are represented as filled circles, while metadata variables are squares. As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
 
 <img width="842" alt="Screen Shot 2022-08-08 at 5 09 34 PM" src="https://user-images.githubusercontent.com/48727421/183523201-0aab1948-9899-43b3-9a37-83a68c40325e.png">
 
@@ -157,10 +161,10 @@ They can also be selected and colored by phylum:
 
 <img width="846" alt="Screen Shot 2022-08-08 at 5 18 31 PM" src="https://user-images.githubusercontent.com/48727421/183524179-4ddcc278-0f07-4868-80fe-430b41dca98a.png">
 
-Plots can also be colored by "functional grouping" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be careful of any conclusions you might draw from this! Remember that phylogeny != function._ This is mainly for data exploration purposes.
+Plots can also be colored by "functional grouping" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be very careful with any conclusions you might draw from this! Remember that phylogeny != function._ Functional categories are based on the nearest cultured relative. When multiple major biogeochemical functions are represented within a given family, the grouping is marked as "multiple". 
 
 <img width="826" alt="Screen Shot 2022-08-08 at 5 11 39 PM" src="https://user-images.githubusercontent.com/48727421/183523451-b4f64262-0110-4dd5-8ab8-10db44138396.png">
 
 ***
 
-`bngal` will automatically produce these three plots for each "region" within `"region"` for every level of taxonomic classification. These plots can be found in a subfolder that is named the same as what is defined in the "`--graph_layout`" option (`layout_nicely` by default). The underlying data for each network is saved into the `network-data` subfolder for downstream functions (_coming soon!_) and are grouped by taxonomic level, and pairwise correlation statistics for each constructed network are exported to the subfolder `pairwise-summaries`. 
+`bngal` will automatically produce these three plots for each unique "region" within the `"region"` column for every level of taxonomic classification. These plots can be found in a subfolder that is named the same as what is defined in the "`--graph_layout`" option (`layout_nicely` by default). The underlying data for each network is saved into the `network-data` subfolder for downstream functions (_coming soon!_) and are grouped by taxonomic level, and pairwise correlation statistics for each constructed network are exported to the subfolder `pairwise-summaries`. 
