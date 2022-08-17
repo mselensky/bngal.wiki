@@ -2,7 +2,7 @@
 
 After running the `bngal-build-nets` and `bngal-summarize-nets` executables, you will find several subfolders in your output directory:
 
-| Subfolder <br/> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | <br/> Parent function <br/>  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Contents <br/> <br/> <br/>|
+| Subfolder | Parent function | Contents |
 | :---: | :---: | :--- |
 | **`network-data/`** | `bngal-build-nets` &nbsp; &nbsp; | Underlying quality-filtered network node and edge data for each level of taxonomic classification (with _.rds_ extension - for direct import into R) |
 | **`pairwise-summaries/`** | `bngal-build-nets` | CSV files summarizing pairwise data for each sample included in network analysis. Columns contain the following information: <br/> * _possible_pairwise_ - Number of possible pairwise relationships from input data. <br/> * _prefiltered_pairwise_ - Number of pairwise relationships passing the "observational threshold". <br/> * _finalQC_pairwise_ - Number of pairwise relationships included in network model after filtered based on correlation and _p_-value cutoffs. <br/> * _n_unique_taxa_ - Number of unique taxa involved in network model per sample. |
