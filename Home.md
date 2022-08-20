@@ -13,7 +13,7 @@ Although `bngal` is released as a standalone R package and can be interactively 
 ### Command line utility (recommended)
 
 1. `bngal-cli` requires Anaconda to successfully install. [Install the appropriate Anaconda version](https://www.anaconda.com/products/distribution) for your operating system if you don't have it already.
-2. Clone `bngal-cli` GitHub repository into directory of choice (`my-directory`) and run the setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
+2. Clone the `bngal-cli` GitHub repository into your directory of choice (`my-directory`) and run the setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
 
 ```
 cd my-directory
@@ -22,7 +22,14 @@ cd bngal-cli
 bash bngal-setup.sh
 ```
 
-And that's it! Sit tight and grab a coffee while `bngal-cli` installs. She may take a while.
+And that's it! Sit tight and grab a coffee while `bngal-cli` installs. It may take a few minutes.
+
+Once you successfully install and activate the `bngal` environment, you can remove the `bngal-cli` folder. When the `bngal` environment is active, you will have access to two `bngal` functions:
+
+Function | Application
+:--- | :---
+`bngal-build-nets` | Build network model(s) according to defined cutoffs
+`bngal-summarize-nets` | Summarize and visualize network statistics from `bngal-build-nets`
 
 ### R package only
 
@@ -39,7 +46,9 @@ if (!require("bngal")) pacman::p_install_gh("mselensky/bngal")
 
 ## Example use case
 
-`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first columns of the ASV/OTU and metadata tables must be named "sample-id" and must be in CSV format.*** There are only three required options: `--asv-table`, an ideally rarefied ASV table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. Under the hood, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
+`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU must be named "sample-id". At least one of the metadata file's columns must be named "sample-id". Both files must be in CSV format and contain unique rows.*** 
+
+There are only three required options for `bngal-build-nets`: `--asv-table`, a rarefied ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
 
 ```
 Usage: bngal-build-nets [options]
