@@ -2,9 +2,9 @@
 
 ## What is `bngal`?
 
-**B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package written in R to create high-quality, complex correlation networks from biological data. Currently, `bngal` only supports taxonomic count data (such as an ASV/OTU table from 16S rRNA gene data) as an input, but future releases are planned support other types of biological data (e.g., metagenomic gene or mass spec counts) as well.
+**B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package written in R to create high-quality, complex correlation networks from biological data.
 
-`bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the whole body. Another may want to do the same thing for subsurface environments that span distinct geological contexts! As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study!
+`bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the whole body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study!
 
 ## Installation
 
@@ -46,7 +46,7 @@ if (!require("bngal")) pacman::p_install_gh("mselensky/bngal")
 
 ## Example use case
 
-`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU must be named "sample-id". At least one of the metadata file's columns must be named "sample-id". Both files must be in CSV format and contain unique rows.*** 
+`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU must be named "sample-id". One of the metadata file's columns must be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique rows.
 
 There are only three required options for `bngal-build-nets`: `--asv-table`, a rarefied ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
 
