@@ -46,7 +46,7 @@ if (!require("bngal")) pacman::p_install_gh("mselensky/bngal")
 
 ## Example use case
 
-`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU must be named "sample-id". One of the metadata file's columns must be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique rows.
+`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique rows.
 
 There are only three required options for `bngal-build-nets`: `--asv-table`, a rarefied ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
 
