@@ -40,7 +40,7 @@ source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-p
 
 ## Example use case
 
-`bngal-build-nets` creates co-occurrence networks at every level of taxonomic classification (phylum-ASV). ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique rows.
+The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values.
 
 There are only three required options for `bngal-build-nets`: `--asv-table`, a rarefied ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
 
@@ -112,9 +112,8 @@ Options:
 
 	-h, --help
 		Show this help message and exit
-```
-
-The simplest use case is to create a global network of the entire input ASV table without including any metadata variables:
+``` 
+The simplest use case is to create a global network of the entire input ASV table without including any metadata variables. By default, the "observational threshold", or number of unique observations required per pairwise relationship to be included in the network, is set to `5`. Building such a network looks like: 
 
 ```
 conda activate bngal
@@ -129,10 +128,10 @@ bngal-build-nets \
   --output=$OUT_DR
 ```
 
+Running `bngal-build-nets` results in several output subfolders.
+
 An example output from this command is below:
 
-<img width="825" alt="Screen Shot 2022-08-08 at 8 44 00 PM" src="https://user-images.githubusercontent.com/48727421/183544645-b2ff4b3e-9789-4f37-b617-b68b47ee8cea.png">
-<img width="970" alt="Screen Shot 2022-08-08 at 8 44 34 PM" src="https://user-images.githubusercontent.com/48727421/183544715-773614fc-002b-44b1-bcd6-6bb4983a0258.png">
 
 
 ***
