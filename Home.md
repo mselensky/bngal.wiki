@@ -35,13 +35,7 @@ Function | Application
 
 If you only want to use the `bngal` R package interactively, you can install it and its dependencies within an active R session via:
 ```
-suppressMessages(if (!require("pacman")) install.packages("pacman", repos="https://cran.r-project.org/"))
-suppressPackageStartupMessages(library(tidyverse))
-suppressPackageStartupMessages(library(dplyr))
-pacman::p_load(parallel, tidyr, plyr, Hmisc, RColorBrewer, igraph,
-               visNetwork, ggpubr, grid, gridExtra, plotly,
-               purrr, viridis)
-if (!require("bngal")) pacman::p_install_gh("mselensky/bngal")
+source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-pkgs.R")
 ```
 
 ## Example use case
