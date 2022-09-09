@@ -1,3 +1,5 @@
+## `bngal-build-nets`
+
 Run `bngal-build-nets --help` for details:
 
 ```
