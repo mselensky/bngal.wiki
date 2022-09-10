@@ -106,7 +106,7 @@ Options:
                         * Default = FALSE
 
 	-x CORES, --cores=CORES
-		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when sub_comm_col is provided.
+		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when --subnetworks is provided.
                         * Default = 1
 
 	-h, --help
