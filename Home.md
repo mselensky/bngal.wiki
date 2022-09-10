@@ -42,131 +42,61 @@ source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-p
 
 The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values.
 
-There are only three required options for `bngal-build-nets`: `--asv-table`, a rarefied ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking; run `bngal-build-nets --help` for more details:
+There are only three required options for `bngal-build-nets`: `--asv-table`, a *rarefied* ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking - see the [`bngal-build-nets` Wiki page](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-build-nets) for more details.
 
-```
-Usage: bngal-build-nets [options]
-
-Options:
-	-a ASV_TABLE, --asv_table=ASV_TABLE
-		(Required) ASV count table named by Silva-138 L7 taxonomies. Ideally rarefied and filtered as necessary.
-                        * First column must be named 'sample-id' and must contain unique identifiers.
-                        * Must be an absolute abundance ASV table.
-
-	-m METADATA, --metadata=METADATA
-		(Required) Sample metadata corresponding to asv_table. Must be a .CSV file with sample identifiers in a column named `sample-id.`
-
-	-o OUTPUT, --output=OUTPUT
-		(Required) Output directory for network graphs and data.
-
-	-c CORRELATION, --correlation=CORRELATION
-		Metric for pairwise comparisons. Can be one of 'pearson' or 'spearman'.
-                        * Default = spearman
-
-	-r CORR_COLUMNS, --corr_columns=CORR_COLUMNS
-		Metadata columns to include in pairwise correlation networks.
-                        * Multiple columns may be provided given the following syntax: 'col1,col2'
-                        * Default = NULL
-
-	-k CORR_CUTOFF, --corr_cutoff=CORR_CUTOFF
-		Absolute correlation coefficient cutoff for pairwise comparisons.
-                        * Default = 0.6
-
-	-p P_VALUE, --p_value=P_VALUE
-		Maximum cutoff for p-values calculated from pairwise relationships.
-                        * Default = 0.05
-
-	-f ABUN_CUTOFF, --abun_cutoff=ABUN_CUTOFF
-		Relative abundance cutoff for taxa (values 0-1 accepted). Anything lower than this value is removed before network construction.
-                        * Default = 0
-
-	-x CORES, --cores=CORES
-		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when sub_comm_col is provided.
-                        * Default = 1
-
-	-n SUBNETWORKS, --subnetworks=SUBNETWORKS
-		Metadata column by which to split data in order to create separate networks.
-                        * If not provided, bngal will create a single network from the input ASV table.
-                        * Default = NULL
-
-	-t TRANSFORMATION, --transformation=TRANSFORMATION
-		Numeric transformation to apply to input data. Can be one of 'log10'.
-                        * Default = NULL
-
-	-d DIRECTION, --direction=DIRECTION
-		Direction for --abun-cutoff. Can be one of 'greaterThan' or 'lessThan'.
-                        * Default = 'greaterThan'
-
-	-s SIGN, --sign=SIGN
-		Type of pairwise relationship for network construction. Can be one of 'positive', 'negative', or 'all'.
-                        * Default = 'all'
-
-	-b OBS_THRESHOLD, --obs_threshold=OBS_THRESHOLD
-		('Observational threshold') Minimum number of unique observations required for a given pairwise relationship to be included in the network.
-                        * Default = 5
-
-	-g GRAPH_LAYOUT, --graph_layout=GRAPH_LAYOUT
-		Type of igraph layout for output network plots.
-                        * Refer to the igraph documentation for the full list of options: https://igraph.org/r/html/latest/layout_.html
-                        * Default = 'layout_nicely'
-
-	-h, --help
-		Show this help message and exit
-``` 
 The simplest use case is to create a global network of the entire input ASV table without including any metadata variables. By default, the "observational threshold", or number of unique observations required per pairwise relationship to be included in the network, is set to `5`. Building such a network looks like: 
 
 ```
 conda activate bngal
 
 cd data-directory
-OUT_DR=output-directory
-mkdir -p $OUT_DR # output directory must exist
+OUT_DR=`pwd`/all-communities
+mkdir -p $OUT_DR
 
 bngal-build-nets \
-  --asv_table="rarefied-asv-table.csv" \
-  --metadata="sample_metadata.csv" \
+  --asv_table="example-asv-table.csv" \
+  --metadata="example-metadata.csv" \
   --output=$OUT_DR
 ```
+The above command results in several [output subfolders](https://github.com/mselensky/bngal/wiki/Output-subfolders#bngal-cli-output-subfolders). The subfolder `network-plots` contains publication-ready network visualizations with nodes colored by phylum and edge between cluster (EBC) in the `network-plots/pdfs` subfolder:
 
-Running `bngal-build-nets` results in several output subfolders.
+Nodes colored by phylum:
 
-An example output from this command is below:
+<img width="668" alt="Screen Shot 2022-09-10 at 9 12 29 AM" src="https://user-images.githubusercontent.com/48727421/189487220-396e9ecb-93c5-47bf-8e06-cb6bffa33afd.png">
 
+Nodes colored by EBC:
+
+<img width="668" alt="Screen Shot 2022-09-10 at 9 12 57 AM" src="https://user-images.githubusercontent.com/48727421/189487249-964dff7c-5c5f-4511-bd99-a3a7827678e9.png">
+
+Nodes can also be colored by "functional groupings" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be very careful with any conclusions you might draw from this! Remember that phylogeny != function._ Functional categories are based on the nearest cultured relative. When multiple major biogeochemical functions are represented within a given family, the grouping is marked as "multiple". Refer to [this key](https://github.com/mselensky/bngal/blob/main/data/groupings.csv) for Grouping legend names. This feature is only available at the taxonomic level of "family" or below:
+
+<img width="666" alt="Screen Shot 2022-09-10 at 9 13 23 AM" src="https://user-images.githubusercontent.com/48727421/189487270-9297bdf2-5121-4ed8-b433-a99e04cb3429.png">
+
+To facilitate network structure exploration, `network-plots/html` contains the same plots as interactive HTML figures that users can manually manipulate and re-save as PDFs:
+
+![Screen Shot 2022-09-09 at 5 40 10 PM](https://user-images.githubusercontent.com/48727421/189455080-6d7eaa4f-6fa5-40e1-b4db-bdcc43febe0b.png)
+
+The `pairwise-summaries` output subfolder contains a list of pairwise node statistics for each sample included in network analysis.
+
+The second step in the `bngal` pipeline, `bngal-summarize-nets`, outputs more useful network summary data and plots. While `bngal-build-nets` constructs the networks and identifies edge betweenness clusters (EBC) in the data, `bngal-summarize-nets` calculates the relative abundance of each EBC per sample in the dataset. These summary data, alongside the distribution of each EBC and taxon in the dataset, are exported to the `network-summary-tables` subfolder. 
+
+`bngal-summarize-nets` is useful to examine biogeographic patterns of taxonomic and EBC distributions. For example, imagine that your samples are categorized by the metadata column `region` and you want to examine whether certain EBCs are associated with certain regions. By including the `--fill_ebc_by` option below, `bngal-summarize-nets` will produce "EBC composition" plots that summarize which `region` the majority of the taxa comprising each EBC originate:
+
+```
+ bngal-summarize-nets \
+  --asv_table="example-asv-table.csv" \
+  --metadata="example-metadata.csv" \
+  --network_dir=$OUT_DR \
+  --fill_ebc_by="region"
+```
+
+By examining the contents of `ebc-composition-plots` at the ASV level, we see that EBCs 1 and 10 are both highly central clusters in the network, but tend to be most abundant in `region4` and `region1`, respectively:
+
+<img width="761" alt="Screen Shot 2022-09-10 at 9 32 13 AM" src="https://user-images.githubusercontent.com/48727421/189488024-7ba0a668-dcb7-48d6-89ac-3ee04b8ba3f8.png">
+
+To visualize the distribution of EBCs across each sample, `bngal-summarize-nets` also produces clustered taxa barplots. By examining the contents of `taxa-barplots/ebc`, more biogeographic patters are revealed; EBC 1 is almost exclusive to `region4`, EBC 10 is most abundant in a subset of `region1` communities, and EBC 3 appears to be fairly well-distributed throughout the dataset:
+
+<img width="759" alt="Screen Shot 2022-09-10 at 9 45 43 AM" src="https://user-images.githubusercontent.com/48727421/189488516-d6a62d8e-9031-42db-8121-c3e3dde44754.png">
 
 
 ***
-
-If you want to split your input data into separate networks based on the metadata column `"region"`, run them in parallel across 4 CPUs, reduce the number of required pairwise associations to 3 observations in the dataset, and include 5 numeric metadata variables in the network ("metacol[1-5]"), the command would be:
-
-```
-conda activate bngal
-
-cd data-directory
-OUT_DR=output-directory
-mkdir -p $OUT_DR # output directory must exist
-
-bngal-build-nets \
-  --asv_table="rarefied-asv-table.csv" \
-  --metadata="sample_metadata.csv" \
-  --output=$OUT_DR \
-  --obs_threshold=3 \
-  --subnetworks="region" \
-  --cores=4 \
-  --corr_columns='metacol1,metacol2,metacol3,metacol4,metacol5'
-```
-
-This creates interactive network plots via [plotly](https://plotly.com/r/) for each unique variable within the `metadata` column `"region"`. Taxa nodes are represented as filled circles, while metadata variables are squares. The width of each edge corresponds to the strength of the correlation coefficient, and the color indicates its direction (red=negative, blue=positive). As an example, genus-level associations from the `"region 6"` variable can be visualized by their edge betweenness clusters:
-
-<img width="842" alt="Screen Shot 2022-08-08 at 5 09 34 PM" src="https://user-images.githubusercontent.com/48727421/183523201-0aab1948-9899-43b3-9a37-83a68c40325e.png">
-
-They can also be selected and colored by phylum: 
-
-<img width="846" alt="Screen Shot 2022-08-08 at 5 18 31 PM" src="https://user-images.githubusercontent.com/48727421/183524179-4ddcc278-0f07-4868-80fe-430b41dca98a.png">
-
-Plots can also be colored by "functional grouping" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be very careful with any conclusions you might draw from this! Remember that phylogeny != function._ Functional categories are based on the nearest cultured relative. When multiple major biogeochemical functions are represented within a given family, the grouping is marked as "multiple". 
-
-<img width="826" alt="Screen Shot 2022-08-08 at 5 11 39 PM" src="https://user-images.githubusercontent.com/48727421/183523451-b4f64262-0110-4dd5-8ab8-10db44138396.png">
-
-***
-
-`bngal` will automatically produce these three plots for each unique "region" within the `"region"` column for every level of taxonomic classification. These plots can be found in a subfolder that is named the same as what is defined in the "`--graph_layout`" option (`layout_nicely` by default). The underlying data for each network is saved into the `network-data` subfolder for downstream functions (_coming soon!_) and are grouped by taxonomic level, and pairwise correlation statistics for each constructed network are exported to the subfolder `pairwise-summaries`. 
