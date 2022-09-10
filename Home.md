@@ -78,9 +78,9 @@ To facilitate network structure exploration, `network-plots/html` contains the s
 
 The `pairwise-summaries` output subfolder contains a list of pairwise node statistics for each sample included in network analysis.
 
-The second step in the `bngal` pipeline, `bngal-summarize-nets`, outputs more useful network summary data and plots. While `bngal-build-nets` constructs the networks and identifies edge betweenness clusters (EBC) in the data, `bngal-summarize-nets` calculates the relative abundance of each EBC per sample in the dataset. These summary data, alongside the distribution of each EBC and taxon in the dataset, are exported to the `network-summary-tables` subfolder. 
+The second step in the `bngal` pipeline, `bngal-summarize-nets`, outputs more useful network summary data and plots. While `bngal-build-nets` constructs the networks and identifies edge betweenness clusters (EBC) in the data, `bngal-summarize-nets` calculates the relative abundance of each EBC per sample in the dataset. These summary data, alongside the distribution of each EBC and taxon in the dataset, are exported to the `network-summary-tables` subfolder. Notably, the "*_tax_spread.csv" output file reports the EBC assigned to a given taxon along with its abundance distribution in the data set.
 
-`bngal-summarize-nets` is useful to examine biogeographic patterns of taxonomic and EBC distributions. For example, imagine that your samples are categorized by the metadata column `region` and you want to examine whether certain EBCs are associated with certain regions. By including the `--fill_ebc_by` option below, `bngal-summarize-nets` will produce "EBC composition" plots that summarize which `region` the majority of the taxa comprising each EBC originate:
+`bngal-summarize-nets` is also useful to visualize biogeographic patterns of taxonomic and EBC distributions. For example, imagine that your samples are categorized by the metadata column `region` and you want to examine whether certain EBCs are associated with certain regions. By including the `--fill_ebc_by` option below, `bngal-summarize-nets` will produce "EBC composition" plots that summarize which `region` the majority of the taxa comprising each EBC originate:
 
 ```
  bngal-summarize-nets \
