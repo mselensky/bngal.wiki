@@ -38,7 +38,7 @@ If you only want to use the `bngal` R package interactively, you can install it 
 source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-pkgs.R")
 ```
 
-## Example use case
+## Example use case: global network
 
 The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values.
 
@@ -98,5 +98,8 @@ To visualize the distribution of EBCs across each sample, `bngal-summarize-nets`
 
 <img width="759" alt="Screen Shot 2022-09-10 at 9 45 43 AM" src="https://user-images.githubusercontent.com/48727421/189488516-d6a62d8e-9031-42db-8121-c3e3dde44754.png">
 
+Similar clustered barplots filled by taxonomic phylum and family-level functional groupings at `taxa-barplots/phylum` and `taxa-barplots/groupings`, respectively.
 
 ***
+
+## Example use case: subnetworks defined by metadata column
