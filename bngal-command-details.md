@@ -71,3 +71,45 @@ Options:
 	-h, --help
 		Show this help message and exit
 ``` 
+
+## `bngal-summarize-nets`
+
+Run `bngal-summarize-nets --help` for more details: 
+
+```
+Usage: bngal-summarize-nets [options]
+
+
+Options:
+	-a ASV_TABLE, --asv_table=ASV_TABLE
+		(Required) ASV count table named by Silva-138 L7 taxonomies. Ideally rarefied and filtered as necessary.
+                        * First column must be named 'sample-id' and must contain unique identifiers.
+                        * Must be an absolute abundance ASV table.
+
+	-m METADATA, --metadata=METADATA
+		(Required) Sample metadata corresponding to asv_table. Must be a .CSV file with sample identifiers in a column named `sample-id.`
+
+	-w NETWORK_DIR, --network_dir=NETWORK_DIR
+		(Required) Input network data. Should be parent folder of output from bngal-build-nets. Output subfolders will write here as well.
+
+	-n SUBNETWORKS, --subnetworks=SUBNETWORKS
+		Metadata column by which to split data in order to create separate networks.
+                        * If not provided, bngal will create a single network from the input ASV table.
+                        * Default = NULL
+
+	-f FILL_EBC_BY, --fill_ebc_by=FILL_EBC_BY
+		Metadata column by which to fill EBC composition plots.
+                        * Default = NULL
+
+	-i INTERACTIVE, --interactive=INTERACTIVE
+		Determines whether output EBC composition plots are exported as interactive HTMLs (TRUE) or static PDFs (FALSE)
+                        * Default = FALSE
+
+	-x CORES, --cores=CORES
+		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when sub_comm_col is provided.
+                        * Default = 1
+
+	-h, --help
+		Show this help message and exit
+```
+
