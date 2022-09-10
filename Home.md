@@ -40,6 +40,8 @@ source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-p
 
 ## Example use case: global network
 
+### Step 1: `bngal-build-nets`
+
 The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values.
 
 There are only three required options for `bngal-build-nets`: `--asv-table`, a *rarefied* ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking - see the [`bngal-build-nets` Wiki page](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-build-nets) for more details.
@@ -77,6 +79,8 @@ To facilitate network structure exploration, `network-plots/html` contains the s
 ![Screen Shot 2022-09-09 at 5 40 10 PM](https://user-images.githubusercontent.com/48727421/189455080-6d7eaa4f-6fa5-40e1-b4db-bdcc43febe0b.png)
 
 The `pairwise-summaries` output subfolder contains a list of pairwise node statistics for each sample included in network analysis.
+
+### Step 2: `bngal-summarize-nets`
 
 The second step in the `bngal` pipeline, `bngal-summarize-nets`, outputs more useful network summary data and plots. While `bngal-build-nets` constructs the networks and identifies edge betweenness clusters (EBC) in the data, `bngal-summarize-nets` calculates the relative abundance of each EBC per sample in the dataset. These summary data, alongside the distribution of each EBC and taxon in the dataset, are exported to the `network-summary-tables` subfolder. Notably, the "*_tax_spread.csv" output file reports the EBC assigned to a given taxon along with its abundance distribution in the data set.
 
