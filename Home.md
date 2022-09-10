@@ -98,7 +98,9 @@ To visualize the distribution of EBCs across each sample, `bngal-summarize-nets`
 
 <img width="759" alt="Screen Shot 2022-09-10 at 9 45 43 AM" src="https://user-images.githubusercontent.com/48727421/189488516-d6a62d8e-9031-42db-8121-c3e3dde44754.png">
 
-Similar clustered barplots filled by taxonomic phylum and family-level functional groupings at `taxa-barplots/phylum` and `taxa-barplots/groupings`, respectively.
+Similar clustered barplots filled by taxonomic phylum and family-level functional groupings at `taxa-barplots/phylum` and `taxa-barplots/groupings`, respectively. For example, this is the same clustered barplot filled by phylum:
+
+<img width="742" alt="Screen Shot 2022-09-10 at 9 59 51 AM" src="https://user-images.githubusercontent.com/48727421/189489121-7a795549-d7bd-4977-a478-8741b8877f57.png">
 
 ***
 
