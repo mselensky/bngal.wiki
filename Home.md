@@ -2,13 +2,15 @@
 
 ## What is `bngal`?
 
-**B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package written in R to create high-quality, complex correlation networks from biological data.
+**B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package primarily written in R to create high-quality, complex correlation networks from biological data.
 
 `bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the whole body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study!
 
 ## Installation
 
-Although `bngal` is released as a standalone R package and can be interactively used in an IDE such as RStudio, I strongly recommend running the [command-line utility](https://github.com/mselensky/bngal-cli) wrapper (`bngal-cli`) to simplify its use, especially for first-time users. You can quickly install both the `bngal` R package and its command-line utility wrapper via the following instructions:
+Although `bngal` is released as a standalone R package and can be interactively used in an IDE such as RStudio, I strongly recommend running the [command-line utility](https://github.com/mselensky/bngal-cli) wrapper (`bngal-cli`) to simplify its use, especially for first-time users. `bngal-cli` currently only works on MacOS and Linux, but Windows support will be included in a future release.
+
+You can quickly install both the `bngal` R package and its command-line utility wrapper via the following instructions:
 
 ### Command line utility (recommended)
 
@@ -38,7 +40,7 @@ If you only want to use the `bngal` R package interactively, you can install it 
 source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-pkgs.R")
 ```
 
-## Example use case: global network
+## Example use case 1: global network
 
 ### Step 1: `bngal-build-nets`
 
@@ -108,4 +110,46 @@ Similar clustered barplots filled by taxonomic phylum and family-level functiona
 
 ***
 
-## Example use case: subnetworks defined by metadata column
+## Example use case 2: subnetworks defined by metadata column
+
+We see from the first use case that some EBCs, such as EBCs 1 and 10, are most abundant within certain "regions" as defined by the sample metadata column `region`. By examining the clustered taxa barplots and the contents of the [`network-summary-tables`](https://github.com/mselensky/bngal/wiki/Output-subfolders) output subfolder, you notice that the abundance of some EBCs also appear to show variability within a given region. As such, you have reason to believe that taxonomic co-occurrence patterns may differ significantly from region to region. In other words, the global network described in the first example use case is likely "smoothing" the pairwise relationships you see as an average across the dataset.
+
+To explore "regional"-scale networks, you can pass the `--subnetworks` option to `bngal-build-nets` and `bngal-summarize-nets` to build and summarize separate networks for each region. As both commands require the same option, I recommend saving the metadata column name as a shell variable in your script (`SUBNETS` in the example below). Since we are inherently reducing the total number of samples included in each network, we will also reduce the observational threshold to 3 to include more relationships. Additionally, we can add 7 numeric environmental variables from our metadata into the network with the `--corr_columns` option. `bngal-build-nets` can build subnetworks in parallel if the `--cores` option is defined. 
+
+Assuming each sample is also classified by the categorical `zone` variable as defined in the metadata, we can pass the `--fill_ebc_by="zone"` option to `bngal-summarize-nets`. This will produce "EBC composition" plots that summarize which `zone` the majority of the taxa comprising each EBC originate for each the networks from each `region`:
+
+```
+conda activate bngal
+
+cd data-directory
+OUT_DR=`pwd`/region-communities
+SUBNETS="region"
+mkdir -p $OUT_DR
+
+bngal-build-nets \
+  --asv_table="example-asv-table.csv" \
+  --metadata="example-metadata.csv" \
+  --subnetworks=$SUBNETS \
+  --obs_threshold=3 \
+  --corr_columns='env_var1,env_var2,env_var3,env_var4,env_var5,env_var6,env_var7' \
+  --cores=4 \
+  --output=$OUT_DR
+
+ bngal-summarize-nets \
+  --asv_table="example-asv-table.csv" \
+  --metadata="example-metadata.csv" \
+  --subnetworks=$SUBNETS \
+  --network_dir=$OUT_DR \
+  --fill_ebc_by="zone"
+```
+
+Visually, we can see clear differences in the ASV-level network structures between `region1` and `region4`. Note the differences in how the environmental metadata (squares) fit into the networks:
+
+<img width="666" alt="Screen Shot 2022-09-15 at 11 35 48 AM" src="https://user-images.githubusercontent.com/48727421/190459225-5dfdd49a-2401-4e0a-8238-69091d90e894.png">
+
+<img width="671" alt="Screen Shot 2022-09-15 at 11 36 07 AM" src="https://user-images.githubusercontent.com/48727421/190459264-70cea7cc-de45-4725-8a81-ca06afb0bc5c.png">
+
+
+
+
+
