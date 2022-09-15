@@ -128,7 +128,7 @@ We see from the first use case that some EBCs, such as EBCs 1 and 10, are most a
 
 To explore "regional"-scale networks, you can pass the `--subnetworks` option to `bngal-build-nets` and `bngal-summarize-nets` to build and summarize separate networks for each region. As both commands require the same option, I recommend saving the metadata column name as a shell variable in your script (`SUBNETS` in the example below). Since we are inherently reducing the total number of samples included in each network, we will also reduce the observational threshold to 3 to include more relationships. Additionally, we can add 7 numeric environmental variables from our metadata into the network with the `--corr_columns` option. `bngal-build-nets` can build subnetworks in parallel if the `--cores` option is defined. 
 
-Assuming each sample is also classified by the categorical `zone` variable as defined in the metadata, we can pass the `--fill_ebc_by="zone"` option to `bngal-summarize-nets`. This will produce "EBC composition" plots that summarize which `zone` the majority of the taxa comprising each EBC originate for each the networks from each `region`:
+Assuming each sample is also classified by the categorical `zone` variable as defined in the metadata, we can pass the `--fill_ebc_by="zone"` option to `bngal-summarize-nets`. This will produce "EBC composition" plots that summarize which `zone` the majority of the taxa comprising each EBC originate from each regional network:
 
 ```
 conda activate bngal
