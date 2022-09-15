@@ -44,7 +44,16 @@ source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-p
 
 ### Step 1: `bngal-build-nets`
 
-The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values.
+The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values. 
+
+If you use [qiime2](https://qiime2.org/) to process your sequencing data like many microbial ecologists do, I recommend using the read_qza() function from the [qiime2R](https://github.com/jbisanz/qiime2R) package to import a [collapsed ASV-level table](https://docs.qiime2.org/2022.2/plugins/available/taxa/collapse/) into R and export it as a CSV file for use in `bngal`:
+```
+# import ASV table from qiime2
+read_qza("collapsed-table-l7.qza") %>%
+  .[["data"]] %>%
+  t() %>%
+  as.data.frame() 
+``` 
 
 There are only three required options for `bngal-build-nets`: `--asv-table`, a *rarefied* ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking - see the [`bngal-build-nets` Wiki page](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-build-nets) for more details.
 
