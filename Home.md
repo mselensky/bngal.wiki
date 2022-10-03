@@ -4,7 +4,7 @@
 
 **B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package primarily written in R to create high-quality, complex correlation networks from biological data.
 
-`bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the whole body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study!
+`bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata table can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the entire body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study with network analysis!
 
 ## Installation
 
@@ -39,6 +39,7 @@ If you only want to use the `bngal` R package interactively, you can install it 
 ```
 source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-pkgs.R")
 ```
+Please refer to the internal documentation when using the standalone R package.
 
 ## Example use case 1: global network
 
