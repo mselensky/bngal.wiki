@@ -45,7 +45,7 @@ Please refer to the internal documentation when using the standalone R package.
 
 ### Step 1: `bngal-build-nets`
 
-The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id". One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values. 
+The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id", while the remaining columns are taxonomic IDs. One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values. 
 
 If you use [qiime2](https://qiime2.org/) to process your sequencing data like many microbial ecologists do, I recommend using the read_qza() function from the [qiime2R](https://github.com/jbisanz/qiime2R) package to import a [collapsed ASV-level table](https://docs.qiime2.org/2022.2/plugins/available/taxa/collapse/) into R and export it as a CSV file for use in `bngal`:
 ```
