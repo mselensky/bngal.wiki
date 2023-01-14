@@ -82,7 +82,7 @@ Usage: bngal-summarize-nets [options]
 
 Options:
 	-a ASV_TABLE, --asv_table=ASV_TABLE
-		(Required) ASV count table named by Silva-138 L7 taxonomies. Ideally rarefied and filtered as necessary.
+		(Required) ASV count table named by Silva- or GTDB-style taxonomies (i.e., d__DOMAIN;p__PHYLUM;c__CLASS;o__ORDER;f__FAMILY;g__GENUS;s__SPECIES). Ideally rarefied and filtered as necessary.
                         * First column must be named 'sample-id' and must contain unique identifiers.
                         * Must be an absolute abundance ASV table.
 
@@ -90,7 +90,10 @@ Options:
 		(Required) Sample metadata corresponding to asv_table. Must be a .CSV file with sample identifiers in a column named `sample-id.`
 
 	-w NETWORK_DIR, --network_dir=NETWORK_DIR
-		(Required) Input network data. Should be parent folder of output from bngal-build-nets. Output subfolders will write here as well.
+		(Required) Input network data. Should be parent folder of `bngal-build-nets` output. Output subfolders will write here as well unless --output is specified.
+
+	-o OUTPUT, --output=OUTPUT
+		Optional output folder. May be useful if one desires to test multiple `-f` inputs on the same network data.
 
 	-n SUBNETWORKS, --subnetworks=SUBNETWORKS
 		Metadata column by which to split data in order to create separate networks.
