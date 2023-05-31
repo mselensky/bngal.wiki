@@ -99,44 +99,44 @@ The `pairwise-summaries` output subfolder contains a list of pairwise node stati
 
 The second step in the `bngal` pipeline, [`bngal-summarize-nets`](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-summarize-nets), outputs more useful network summary data and plots. `bngal-summarize-nets` takes the output directory path of `bngal-build-nets` as its input. While `bngal-build-nets` constructs the networks and identifies edge betweenness clusters (EBC) in the data, `bngal-summarize-nets` calculates the relative abundance of each EBC per sample in the dataset. These summary data, alongside the distribution of each EBC and taxon in the dataset, are exported to the `network-summary-tables` subfolder. Notably, the "*_tax_spread.csv" output file reports the EBC assigned to a given taxon along with its abundance distribution in the data set.
 
-`bngal-summarize-nets` is also useful to visualize biogeographic patterns of taxonomic and EBC distributions. For example, imagine that your samples are categorized by the metadata column `region` and you want to examine whether certain EBCs are associated with certain regions. By including the `--fill_ebc_by` option below, `bngal-summarize-nets` will produce "EBC composition" plots that summarize which `region` the majority of the taxa comprising each EBC originate:
+`bngal-summarize-nets` is also useful to visualize biogeographic patterns of taxonomic and EBC distributions. For example, imagine that your samples are categorized by the metadata column `sample_type` and you want to examine whether certain EBCs are associated with certain types of samples. By including the `--fill_ebc_by` option below, `bngal-summarize-nets` will produce "EBC composition" plots that summarize which `sample_ty[e` the majority of the taxa comprising each EBC originate:
 
 ```
  bngal-summarize-nets \
   --asv_table="example-asv-table.csv" \
   --metadata="example-metadata.csv" \
   --network_dir=$OUT_DR \
-  --fill_ebc_by="region"
+  --fill_ebc_by="sample_type"
 ```
 
-By examining the contents of `ebc-composition-plots` at the ASV level, we see that EBCs 1 and 10 are both highly central clusters in the network, but tend to be most abundant in `region4` and `region1`, respectively:
+By examining the contents of `ebc-composition-plots` at the ASV level, we see that EBCs 2 and 12 are both highly central clusters in the network, but tend to be most abundant in different sample types:
 
-<img width="761" alt="Screen Shot 2022-09-10 at 9 32 13 AM" src="https://user-images.githubusercontent.com/48727421/189488024-7ba0a668-dcb7-48d6-89ac-3ee04b8ba3f8.png">
+<img width="765" alt="Screen Shot 2023-05-31 at 2 31 55 PM" src="https://github.com/mselensky/bngal/assets/48727421/3bce5086-601d-41fd-a86f-d6d611eeba2b">
 
-To visualize the distribution of EBCs across each sample, `bngal-summarize-nets` also produces clustered taxa barplots. By examining the contents of `taxa-barplots/ebc`, more biogeographic patters are revealed; EBC 1 is almost exclusive to `region4`, EBC 10 is most abundant in a subset of `region1` communities, and EBC 3 appears to be fairly well-distributed throughout the dataset:
+To visualize the distribution of EBCs across each sample, `bngal-summarize-nets` also produces clustered taxa barplots. By examining the contents of `taxa-barplots/ebc`, more biogeographic patters are revealed; EBC 1 is almost exclusive to the `biofilm` sample type, while EBCs 2 and 3 appear to be fairly well-distributed throughout the dataset:
 
-<img width="759" alt="Screen Shot 2022-09-10 at 9 45 43 AM" src="https://user-images.githubusercontent.com/48727421/189488516-d6a62d8e-9031-42db-8121-c3e3dde44754.png">
+<img width="764" alt="Screen Shot 2023-05-31 at 2 34 48 PM" src="https://github.com/mselensky/bngal/assets/48727421/8e525d7f-cd88-43f3-8099-20d30cfa021b">
 
 Similar clustered barplots filled by taxonomic phylum and family-level functional groupings at `taxa-barplots/phylum` and `taxa-barplots/groupings`, respectively. For example, this is the same clustered barplot filled by phylum:
 
-<img width="742" alt="Screen Shot 2022-09-10 at 9 59 51 AM" src="https://user-images.githubusercontent.com/48727421/189489121-7a795549-d7bd-4977-a478-8741b8877f57.png">
+<img width="763" alt="Screen Shot 2023-05-31 at 2 35 13 PM" src="https://github.com/mselensky/bngal/assets/48727421/2584086d-9529-42ac-a185-643db8373ce7">
 
 ***
 
 ## Example use case 2: subnetworks defined by metadata column
 
-We see from the first use case that some EBCs, such as EBCs 1 and 10, are most abundant within certain "regions" as defined by the sample metadata column `region`. By examining the clustered taxa barplots and the contents of the [`network-summary-tables`](https://github.com/mselensky/bngal/wiki/Output-subfolders) output subfolder, you notice that the abundance of some EBCs also appear to show variability within a given region. As such, you have reason to believe that taxonomic co-occurrence patterns may differ significantly from region to region. In other words, the global network described in the first example use case is likely "smoothing" the pairwise relationships you see as an average across the dataset.
+We see from the first use case that some EBCs, such as EBC 1, are most abundant within certain "sample types" as defined by the sample metadata column `sample_type`. By examining the clustered taxa barplots and the contents of the [`network-summary-tables`](https://github.com/mselensky/bngal/wiki/Output-subfolders) output subfolder, you notice that the abundance of some EBCs also appear to show variability within a given sample type. As such, you have reason to believe that taxonomic co-occurrence patterns may differ significantly from type to type. In other words, the global network described in the first example use case is likely "smoothing" the pairwise relationships you see as an average across the dataset.
 
-To explore "regional"-scale networks, you can pass the `--subnetworks` option to `bngal-build-nets` and `bngal-summarize-nets` to build and summarize separate networks for each region. As both commands require the same option, I recommend saving the metadata column name as a shell variable in your script (`SUBNETS` in the example below). Since we are inherently reducing the total number of samples included in each network, we will also reduce the observational threshold to 3 to include more relationships. Additionally, we can add 7 numeric environmental variables from our metadata into the network with the `--corr_columns` option. `bngal-build-nets` can build subnetworks in parallel if the `--cores` option is defined. 
+To explore separate networks for each type of sample, you can pass the `--subnetworks` option to `bngal-build-nets` and `bngal-summarize-nets`. As both commands require the same option, I recommend saving the metadata column name as a shell variable in your script (`SUBNETS` in the example below). Additionally, we can add four numeric environmental variables from our metadata into the network with the `--corr_columns` option. `bngal-build-nets` can build subnetworks in parallel if the `--cores` option is defined. 
 
-Assuming each sample is also classified by the categorical `zone` variable as defined in the metadata, we can pass the `--fill_ebc_by="zone"` option to `bngal-summarize-nets`. This will produce "EBC composition" plots that summarize which `zone` the majority of the taxa comprising each EBC originate from each regional network:
+Assuming each sample is also classified by the categorical `cave` variable as defined in the metadata, we can pass the `--fill_ebc_by="cave"` option to `bngal-summarize-nets`. This will produce "EBC composition" plots that summarize which `cave` the majority of the taxa comprising each EBC originate from each network by sample type:
 
 ```
 conda activate bngal
 
 cd data-directory
-OUT_DR=`pwd`/region-communities
-SUBNETS="region"
+OUT_DR=`pwd`/sample_type
+SUBNETS="sample_type"
 mkdir -p $OUT_DR
 
 bngal-build-nets \
@@ -144,7 +144,7 @@ bngal-build-nets \
   --metadata="example-metadata.csv" \
   --subnetworks=$SUBNETS \
   --obs_threshold=3 \
-  --corr_columns='env_var1,env_var2,env_var3,env_var4,env_var5,env_var6,env_var7' \
+  --corr_columns='env_var1,env_var2,env_var3,env_var4' \
   --cores=4 \
   --output=$OUT_DR
 
@@ -153,14 +153,18 @@ bngal-build-nets \
   --metadata="example-metadata.csv" \
   --subnetworks=$SUBNETS \
   --network_dir=$OUT_DR \
-  --fill_ebc_by="zone"
+  --fill_ebc_by="cave"
 ```
 
-Visually, we can see clear differences in the ASV-level network structures between `region1` and `region4`. Note the differences in how the environmental metadata (squares) fit into the networks:
+Visually, we can see clear differences in the ASV-level network structures between `biofilm` and `spheroid` sample types. Note the differences in how the environmental metadata (squares) fit into the networks:
 
-<img width="666" alt="Screen Shot 2022-09-15 at 11 35 48 AM" src="https://user-images.githubusercontent.com/48727421/190459225-5dfdd49a-2401-4e0a-8238-69091d90e894.png">
+<img width="896" alt="Screen Shot 2023-05-31 at 2 38 41 PM" src="https://github.com/mselensky/bngal/assets/48727421/111986bd-9a48-4382-b42e-bfa44f2ec18a">
 
-<img width="671" alt="Screen Shot 2022-09-15 at 11 36 07 AM" src="https://user-images.githubusercontent.com/48727421/190459264-70cea7cc-de45-4725-8a81-ca06afb0bc5c.png">
+<img width="912" alt="Screen Shot 2023-05-31 at 2 39 47 PM" src="https://github.com/mselensky/bngal/assets/48727421/c1a504fb-699e-4831-b269-34f98726e936">
+
+
+
+
 
 
 
