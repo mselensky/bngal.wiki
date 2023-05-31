@@ -148,12 +148,16 @@ bngal-build-nets \
   --cores=4 \
   --output=$OUT_DR
 
- bngal-summarize-nets \
-  --asv_table="example-asv-table.csv" \
-  --metadata="example-metadata.csv" \
-  --subnetworks=$SUBNETS \
-  --network_dir=$OUT_DR \
-  --fill_ebc_by="cave"
+  bngal-summarize-nets  \
+    --asv_table="example-asv-table.csv" \
+    --metadata="example-metadata.csv" \
+    --network_dir=$OUT_DR \
+    --output=$OUT_DR \
+    --taxonomic_level="asv" \
+    --cores=4 \
+    --subnetworks="sample_type" \
+    --fill_ebc_by="cave" \
+    --interactive=FALSE 
 ```
 
 Visually, we can see clear differences in the ASV-level network structures between `biofilm` and `spheroid` sample types. Note the differences in how the environmental metadata (squares) fit into the networks:
@@ -162,10 +166,26 @@ Visually, we can see clear differences in the ASV-level network structures betwe
 
 <img width="912" alt="Screen Shot 2023-05-31 at 2 39 47 PM" src="https://github.com/mselensky/bngal/assets/48727421/c1a504fb-699e-4831-b269-34f98726e936">
 
+Finally, you can also pass the optional `--query` argument to compare co-occurrence patterns among specific taxa across the groups defined by the `--subnetworks` option. Add `--skip_plotting=TRUE` if outputting to the same directory as a previous run to save computational power and time. 
 
+```
+  bngal-summarize-nets  \
+    --asv_table="example-asv-table.csv" \
+    --metadata="example-metadata.csv" \
+    --network_dir=$OUT_DR \
+    --output=$OUT_DR \
+    --taxonomic_level="asv" \
+    --cores=4 \
+    --subnetworks="sample_type" \
+    --fill_ebc_by="cave" \
+    --interactive=FALSE \
+    --query "Bacteria;Actinobacteriota;Actinobacteria;Euzebyales;Euzebyaceae;uncultured;uncultured_bacterium" \
+    --skip_plotting=TRUE
+```
 
+This will produce a plot summarizing the co-occurrence relationships of the queries across subnetworks. Multiple queries can be supplied as a space-delineated list in the `--query` argument - a plot for each query will automatically save as a separate page in the output:
 
-
+<img width="508" alt="Screen Shot 2023-05-31 at 2 47 28 PM" src="https://github.com/mselensky/bngal/assets/48727421/cda35691-4e0a-4fc1-8721-78951874e099">
 
 
 
