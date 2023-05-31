@@ -4,7 +4,7 @@
 
 **B**iological **N**etwork **G**raph **A**nalysis and **L**earning (`bngal`) is a package primarily written in R to create high-quality, complex correlation networks from biological data.
 
-`bngal` creates separate correlation networks at every level of taxonomic classification (phylum-ASV) from an ASV/OTU count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata table can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the entire body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study with network analysis!
+`bngal` can create correlation networks at each level of taxonomic classification (phylum to ASV) from a taxonomic count table to visualize complex co-occurrence substructures in the data via [edge betweenness clustering](https://igraph.org/r/doc/cluster_edge_betweenness.html). Numeric variables from a corresponding metadata table can be optionally included to explore environmental-taxonomic correlations. "Subcommunity networks" can also be created in parallel to explore different correlation patterns within a dataset in addition to a global comparison. For example, one may want to examine separate networks for the human skin, oral, and gut microbiomes from the same dataset, while also examining microbial co-occurrence patterns across the entire body. Another may want to do the same thing for subsurface environments that span distinct geological contexts. As such, microbial ecologists from a wide range of backgrounds may be interested in applying `bngal` to model microbial niche space in the habitats they study with network analysis!
 
 ## Installation
 
@@ -45,7 +45,7 @@ Please refer to the internal documentation when using the standalone R package.
 
 ### Step 1: `bngal-build-nets`
 
-The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks at every level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id", while the remaining columns are taxonomic IDs. One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values. 
+The first step in the `bngal` pipeline, `bngal-build-nets`, creates co-occurrence networks a specified level of taxonomic classification (phylum-ASV) and exports the output data for downstream processing. ***Critically, the first column of the ASV/OTU table must be named "sample-id", while the remaining columns are taxonomic IDs. One of the metadata file's columns must also be named "sample-id"*** _(position does not matter)_. Both files must be in CSV format and contain unique "sample-id" values. 
 
 If you use [qiime2](https://qiime2.org/) to process your sequencing data like many microbial ecologists do, I recommend using the read_qza() function from the [qiime2R](https://github.com/jbisanz/qiime2R) package to import a [collapsed ASV-level table](https://docs.qiime2.org/2022.2/plugins/available/taxa/collapse/) into R and export it as a CSV file for use in `bngal`:
 ```
@@ -59,7 +59,7 @@ read_qza("collapsed-table-l7.qza") %>%
   write_csv("example-asv-table.csv")
 ``` 
 
-There are only three required options for `bngal-build-nets`: `--asv-table`, a *rarefied* ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). Users may tweak these and many other `bngal` parameters to their liking - see the [`bngal-build-nets` Wiki page](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-build-nets) for more details.
+There are only three required options for `bngal-build-nets`: `--asv-table`, a *rarefied* ASV/OTU table, `--metadata`, sample metadata corresponding to `asv-table`, and `--output`, a directory path that must exist. By default, `bngal` will only create networks from pairwise associations that have at least 5 observations across the dataset and have an absolute correlation coefficient of at least 0.6 (_p_ <= 0.05). `bngal` also assumes by defaults that co-occurrences will be analyzed at the ASV level from an ASV-level taxonomic count table, but users may tweak this and many other parameters to their liking - see the [`bngal-build-nets` Wiki page](https://github.com/mselensky/bngal/wiki/bngal-command-details#bngal-build-nets) for more details.
 
 The simplest use case is to create a global network of the entire input ASV table without including any metadata variables. By default, the "observational threshold", or number of unique observations required per pairwise relationship to be included in the network, is set to `5`. Building such a network looks like: 
 
@@ -79,19 +79,19 @@ The above command results in several [output subfolders](https://github.com/msel
 
 Nodes colored by phylum:
 
-<img width="668" alt="Screen Shot 2022-09-10 at 9 12 29 AM" src="https://user-images.githubusercontent.com/48727421/189487220-396e9ecb-93c5-47bf-8e06-cb6bffa33afd.png">
+<img width="867" alt="Screen Shot 2023-05-31 at 1 52 10 PM" src="https://github.com/mselensky/bngal/assets/48727421/dea812c1-2ab4-433c-bb71-ed415c8d44bf">
 
 Nodes colored by EBC:
 
-<img width="668" alt="Screen Shot 2022-09-10 at 9 12 57 AM" src="https://user-images.githubusercontent.com/48727421/189487249-964dff7c-5c5f-4511-bd99-a3a7827678e9.png">
+<img width="901" alt="Screen Shot 2023-05-31 at 1 51 50 PM" src="https://github.com/mselensky/bngal/assets/48727421/84ca8c52-f426-456d-9f4c-2fae36513760">
 
 Nodes can also be colored by "functional groupings" from a [curated list](https://github.com/mselensky/bngal/blob/main/data/16S_families.csv) of family-level functions defined in the literature. _Note: be very careful with any conclusions you might draw from this! Remember that phylogeny != function._ Functional categories are based on the nearest cultured relative. When multiple major biogeochemical functions are represented within a given family, the grouping is marked as "multiple". Refer to [this key](https://github.com/mselensky/bngal/blob/main/data/groupings.csv) for Grouping legend names. This feature is only available at the taxonomic level of "family" or below:
 
-<img width="666" alt="Screen Shot 2022-09-10 at 9 13 23 AM" src="https://user-images.githubusercontent.com/48727421/189487270-9297bdf2-5121-4ed8-b433-a99e04cb3429.png">
+<img width="914" alt="Screen Shot 2023-05-31 at 1 52 39 PM" src="https://github.com/mselensky/bngal/assets/48727421/aaf660d2-722c-48d7-a89e-2757319d4ef1">
 
 To facilitate network structure exploration, `network-plots/html` contains the same plots as interactive HTML figures that users can manually manipulate and re-save as PDFs:
 
-![Screen Shot 2022-09-09 at 5 40 10 PM](https://user-images.githubusercontent.com/48727421/189455080-6d7eaa4f-6fa5-40e1-b4db-bdcc43febe0b.png)
+<img width="982" alt="Screen Shot 2023-05-31 at 1 53 24 PM" src="https://github.com/mselensky/bngal/assets/48727421/d671dc49-7acb-4219-9619-a7151a135a4c">
 
 The `pairwise-summaries` output subfolder contains a list of pairwise node statistics for each sample included in network analysis.
 
