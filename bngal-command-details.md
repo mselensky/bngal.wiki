@@ -7,19 +7,27 @@ Usage: bngal-build-nets [options]
 
 Options:
 	-a ASV_TABLE, --asv_table=ASV_TABLE
-		(Required) ASV count table named by Silva- or GTDB-style taxonomies (i.e., d__DOMAIN;p__PHYLUM;c__CLASS;o__ORDER;f__FAMILY;g__GENUS;s__SPECIES). Ideally rarefied and filtered as necessary.
+		(Required) Taxonomic count table named by Silva- or GTDB-style taxonomies
+                        (i.e., d__DOMAIN;p__PHYLUM;c__CLASS;o__ORDER;f__FAMILY;g__GENUS;s__SPECIES). Ideally rarefied and filtered as necessary.
                         * First column must be named 'sample-id' and must contain unique identifiers.
-                        * Must be an absolute abundance ASV table.
+                        * Must be an absolute abundance table.
+                        * If the input table is collapsed higher than level 7 (ASV/OTU), be sure to specify the --taxonomic_level option accordingly.
 
 	-m METADATA, --metadata=METADATA
 		(Required) Sample metadata corresponding to asv_table. Must be a .CSV file with sample identifiers in a column named `sample-id.`
 
 	-o OUTPUT, --output=OUTPUT
-		(Required) Output directory for network graphs and data.
+		Output directory for network graphs and data.
+                        * Default = bngal-results
 
 	-c CORRELATION, --correlation=CORRELATION
 		Metric for pairwise comparisons. Can be one of 'pearson' or 'spearman'.
                         * Default = spearman
+
+	-l TRANSFORMATION, --transformation=TRANSFORMATION
+		Numeric transformation to apply to input data before correlation calculations.
+                        Can be one of 'log10'.
+                        * Default = NULL
 
 	-r CORR_COLUMNS, --corr_columns=CORR_COLUMNS
 		Metadata columns to include in pairwise correlation networks.
@@ -39,7 +47,7 @@ Options:
                         * Default = 0
 
 	-x CORES, --cores=CORES
-		Number of CPUs to use. Can only parallelize on Mac or Linux OS. Currently, bngal can only run on multiple cores when sub_comm_col is provided.
+		Number of CPUs to use. Can only parallelize on Mac or Linux OS.
                         * Default = 1
 
 	-n SUBNETWORKS, --subnetworks=SUBNETWORKS
@@ -47,9 +55,10 @@ Options:
                         * If not provided, bngal will create a single network from the input ASV table.
                         * Default = NULL
 
-	-t TRANSFORMATION, --transformation=TRANSFORMATION
-		Numeric transformation to apply to input data. Can be one of 'log10'.
-                        * Default = NULL
+	-t TAXONOMIC_LEVEL, --taxonomic_level=TAXONOMIC_LEVEL
+		Taxonomic level at which to construct co-occurrence networks. Must be at the same level or above the input --asv_table.
+                        Can be one of 'phylum', 'class', 'order', 'family', 'genus', or 'asv'
+                        * Default = asv
 
 	-d DIRECTION, --direction=DIRECTION
 		Direction for --abun-cutoff. Can be one of 'greaterThan' or 'lessThan'.
@@ -65,7 +74,8 @@ Options:
 
 	-g GRAPH_LAYOUT, --graph_layout=GRAPH_LAYOUT
 		Type of igraph layout for output network plots.
-                        * Refer to the igraph documentation for the full list of options: https://igraph.org/r/html/latest/layout_.html
+                        * Refer to the igraph documentation for the full list of options:
+                          https://igraph.org/r/html/latest/layout_.html
                         * Default = 'layout_nicely'
 
 	-h, --help
