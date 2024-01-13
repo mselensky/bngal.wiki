@@ -8,7 +8,7 @@
 
 ## Installation
 
-Although `bngal` is released as a standalone R package and can be interactively used in an IDE such as RStudio, I strongly recommend running the [command-line utility](https://github.com/mselensky/bngal-cli) wrapper (`bngal-cli`) to simplify its use, especially for first-time users. `bngal-cli` currently only works on MacOS and Linux, but Windows support will be included in a future release.
+Although `bngal` is released as a standalone R package and can be interactively used in an IDE such as RStudio, I strongly recommend running the [command-line utility](https://github.com/mselensky/bngal-cli) wrapper (`bngal-cli`) to simplify its use, especially for first-time users. `bngal-cli` currently only works on MacOS and Linux.
 
 You can quickly install both the `bngal` R package and its command-line utility wrapper via the following instructions:
 
@@ -18,12 +18,12 @@ There are two ways to install the command line utility: DockerHub or Singularity
 
 #### Docker (and Singularity)
 
-Before pulling from DockerHub, please note your chip architecture - `arm64` (e.g., Apple Silicon) or `amd64 / x86_64` (e.g., Intel). You will want to pull the right image matched to your chip type:
+Before pulling from DockerHub, please note your chip architecture - `arm64` (e.g., Apple Silicon) or `amd64 / x86_64` (e.g., Intel). You will want to pull the right image matched to your chip type. The `bngal` images are bootstrapped with [micromamba-docker](https://github.com/mamba-org/micromamba-docker):
 
-Image Tag | Architecture
-:--- | :---
-mjsel/bngal:1.0.0 | `amd64 / x86_64`
-mjsel/bngal:1.0.0-arm64 | `arm64`
+Image Tag | Version | Architecture
+:--- | :--- | :---
+`mjsel/bngal:1.0.0` | `1.0.0` | `amd64 / x86_64`
+`mjsel/bngal:1.0.0-arm64` | `1.0.0` | `arm64`
 
 `bngal-cli` is easily installable if you use Docker:
 ```
@@ -102,7 +102,7 @@ bngal-build-nets \
   --output=$OUT_DR
 
 # using Docker
-docker run -v $HOME:/home/mambauser -it mjsel/bngal:1.0.0 \
+docker run -v `pwd`:/home/mambauser -it mjsel/bngal:1.0.0 \
   bngal-build-nets \
   --asv_table="example-asv-table.csv" \
   --metadata="example-metadata.csv" \
