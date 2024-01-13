@@ -14,21 +14,33 @@ You can quickly install both the `bngal` R package and its command-line utility 
 
 ### Command line utility (recommended)
 
-There are two ways to install the command line utility: Anaconda or Docker/Singularity.
+There are two ways to install the command line utility: DockerHub or Singularity. I recommend using one of the images hosted on [DockerHub](https://hub.docker.com/repository/docker/mjsel/bngal/tags?page=1&ordering=last_updated) (do note your chip architecture - discussed further below). An installation route is also available from [Anaconda](https://www.anaconda.com/products/distribution).
 
-If you use Docker:
+#### Docker (and Singularity)
+
+Before pulling from DockerHub, please note your chip architecture - `arm64` (e.g., Apple Silicon) or `amd64 / x86_64` (e.g., Intel). You will want to pull the right image matched to your chip type:
+
+Image Tag | Architecture
+:--- | :---
+mjsel/bngal:1.0.0 | `amd64 / x86_64`
+mjsel/bngal:1.0.0-arm64 | `arm64`
+
+`bngal-cli` is easily installable if you use Docker:
 ```
 docker pull mjsel/bngal:1.0.0
+docker pull mjsel/bngal:1.0.0-arm64 
 ```
 
-If you use Singularity:
+Alternatively, you can pull the same image if you use Singularity:
 ```
 singularity pull docker://mjsel/bngal:1.0.0
+singularity pull docker://mjsel/bngal:1.0.0-arm64
 ```
 
+#### Anaconda virtual environment
 If you instead prefer to use conda, please follow the instructions as follows. 
 
-1. `bngal-cli` requires Anaconda to successfully install. [Install the appropriate Anaconda version](https://www.anaconda.com/products/distribution) for your operating system if you don't have it already.
+1. [Install the appropriate Anaconda version](https://www.anaconda.com/products/distribution) for your operating system if you don't have it already.
 2. Clone the `bngal-cli` GitHub repository into your directory of choice (`my-directory`) and run the setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
 
 ```
@@ -78,13 +90,20 @@ There are only three required options for `bngal-build-nets`: `--asv-table`, a *
 The simplest use case is to create a global network of the entire input ASV table without including any metadata variables. By default, the "observational threshold", or number of unique observations required per pairwise relationship to be included in the network, is set to `5`. Building such a network looks like: 
 
 ```
-conda activate bngal
-
 cd data-directory
 OUT_DR=`pwd`/all-communities
 mkdir -p $OUT_DR
 
+# using conda
+conda activate bngal
 bngal-build-nets \
+  --asv_table="example-asv-table.csv" \
+  --metadata="example-metadata.csv" \
+  --output=$OUT_DR
+
+# using Docker
+docker run -v $HOME:/home/mambauser -it mjsel/bngal:1.0.0 \
+  bngal-build-nets \
   --asv_table="example-asv-table.csv" \
   --metadata="example-metadata.csv" \
   --output=$OUT_DR
