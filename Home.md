@@ -14,6 +14,20 @@ You can quickly install both the `bngal` R package and its command-line utility 
 
 ### Command line utility (recommended)
 
+There are two ways to install the command line utility: Anaconda or Docker/Singularity.
+
+If you use Docker:
+```
+docker pull mjsel/bngal:1.0.0
+```
+
+If you use Singularity:
+```
+singularity pull docker://mjsel/bngal:1.0.0
+```
+
+If you instead prefer to use conda, please follow the instructions as follows. 
+
 1. `bngal-cli` requires Anaconda to successfully install. [Install the appropriate Anaconda version](https://www.anaconda.com/products/distribution) for your operating system if you don't have it already.
 2. Clone the `bngal-cli` GitHub repository into your directory of choice (`my-directory`) and run the setup script in a bash or zsh shell session. This will install the `bngal` R package within a new conda environment called "bngal":
 
