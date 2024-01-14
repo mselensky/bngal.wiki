@@ -25,7 +25,7 @@ Image Tag | Version | Architecture
 `mjsel/bngal:1.0.0` | `1.0.0` | `amd64 / x86_64`
 `mjsel/bngal:1.0.0-arm64` | `1.0.0` | `arm64`
 
-`bngal-cli` is easily installable if you use Docker:
+`bngal-cli` is easily installable if you use Docker. You will only need to install one of these, depending on your architecture:
 ```
 docker pull mjsel/bngal:1.0.0
 docker pull mjsel/bngal:1.0.0-arm64 
