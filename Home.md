@@ -95,7 +95,7 @@ docker run -v `pwd`:/home/mambauser -it mjsel/bngal:1.0.0 \
 
 For more details, consult the helpful links below, or keep reading for a couple of common use cases.
 
-* Helpful links: *
+**Helpful links:**
 * [`bngal` command details](https://github.com/mselensky/bngal/wiki/bngal-command-details)
 * [Output subfolders](https://github.com/mselensky/bngal/wiki/Output-subfolders)
 
