@@ -67,6 +67,39 @@ source("https://raw.githubusercontent.com/mselensky/bngal-cli/main/R/install-R-p
 ```
 Please refer to the internal documentation when using the standalone R package.
 
+## Quick Start
+To quickly begin using `bngal`, please adapt from the example code template below. You should only have to modify the locations to your input files and output directory. Note: if you are using one of the `bngal` containers and you want to call files outside your working directory, remember to bind the appropriate path with another `-v` (Docker) or `-B` (Singularity) option!
+
+```
+# define input files
+ASV_TABLE=example-asv-table.csv
+META_DATA=example-metadata.csv
+# define output directory
+OUT_DR=`pwd`/all-communities
+mkdir -p $OUT_DR
+
+# using Docker
+docker run -v `pwd`:/home/mambauser -it mjsel/bngal:1.0.0 \
+  bngal-build-nets \
+  --asv_table=${ASV_TABLE} \
+  --metadata=${META_DATA} \
+  --output=${OUT_DR}
+
+docker run -v `pwd`:/home/mambauser -it mjsel/bngal:1.0.0 \
+  bngal-summarize-nets \
+  --asv_table=${ASV_TABLE} \
+  --metadata=${META_DATA} \
+  --network_dir=${OUT_DR} \
+  --fill_ebc_by="metadata_var_you_want_to_visualize"
+```
+
+For more details, consult the helpful links below, or keep reading for a couple of common use cases.
+
+* Helpful links: *
+* [`bngal` command details](https://github.com/mselensky/bngal/wiki/bngal-command-details)
+* [Output subfolders](https://github.com/mselensky/bngal/wiki/Output-subfolders)
+
+
 ## Example use case 1: global network
 
 ### Step 1: `bngal-build-nets`
