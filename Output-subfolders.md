@@ -1,5 +1,7 @@
 # `bngal-cli` output subfolders
 
+**IMPORTANT NOTE:** The `bngal` documentation has moved and these Wiki pages are no longer maintained! Please visit [https://mselensky.github.io/bngal/about/](https://mselensky.github.io/bngal/about/) for the most up-to-date documentation.
+
 After running the `bngal-build-nets` and `bngal-summarize-nets` executables, you will find several subfolders in your output directory.
 
 #### Output subfolders
