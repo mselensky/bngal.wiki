@@ -1,6 +1,6 @@
 ## `bngal-build-nets`
 
-**IMPORTANT NOTE:** The `bngal` documentation has moved and these Wiki pages are no longer maintained! Please visit [https://mselensky.github.io/bngal/about/](https://mselensky.github.io/bngal/about/) for the most up-to-date documentation.
+**IMPORTANT NOTE:** The `bngal` documentation has moved and these Wiki pages are no longer maintained! Please visit [https://mselensky.github.io/bngal/commands/](https://mselensky.github.io/bngal/commands/) for the most up-to-date documentation.
 
 Run `bngal-build-nets --help` for details:
 
